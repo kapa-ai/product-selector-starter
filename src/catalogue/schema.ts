@@ -2,15 +2,17 @@
 // Catalogue schema
 //
 // The catalogue is a SINGLE hardcoded file (each example's data.ts) generated
-// from a spreadsheet. It uses a two-level model copied from the source data:
+// from a spreadsheet. Rows come in two kinds:
 //
-//   • Family  — a product line / series (summary-level specs)
-//   • Part    — a specific orderable part number (full specs)
+//   • Part    — a specific product / SKU / part number (full specs). Required.
+//   • Family  — an OPTIONAL summary row for a product line / series that groups
+//               several parts. Many catalogues have no such grouping: leave
+//               `families` empty and put every product in `parts`.
 //
 // Both rows are intentionally loosely typed: column names are preserved
 // verbatim from the source spreadsheet (e.g. "Flash (KB)", "Temp Range (°C)")
 // so the generator can map any catalogue without code changes. The only fixed
-// field is `category`, the discriminator used for fast filtering.
+// field is `category`, the optional discriminator used for fast filtering.
 //
 // To use your own catalogue: put your .xlsx/.csv in catalogue/source/ and run
 // `npm run generate:catalogue`. See scripts/generate-catalogue.ts.
@@ -32,6 +34,7 @@ export interface ProductPart {
 }
 
 export interface Catalogue {
+  /** Optional summary rows. Empty (`[]`) for a flat catalogue with no families. */
   families: ProductFamily[];
   parts: ProductPart[];
   /** Display labels for category codes, e.g. { ble: "BLE", wifi: "Wi-Fi + BLE" }. */
@@ -50,7 +53,8 @@ export interface Catalogue {
  * your spreadsheet headers.
  */
 export interface CatalogueFieldMap {
-  /** Family: the family/series name column. */
+  /** Family/series name column. For a flat catalogue (no families), set it to
+   *  your product-name column (or the same as `partNumber`). */
   familyName: string;
   /** Part: the orderable part-number column. */
   partNumber: string;

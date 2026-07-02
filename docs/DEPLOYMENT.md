@@ -178,8 +178,10 @@ already public on your product pages and your prompt holds no secrets.
 If your prompt or catalogue is sensitive, run the agent on your own server with
 Kapa's `agent-core` (the pure-TypeScript SDK, with no React or DOM), using the
 same tools and config. The browser then only shows the chat and the results, while
-the prompt, tool logic, and catalogue stay on your server. This starter does not
-include that server setup yet. If you need it, talk to your Kapa contact.
+the prompt, tool logic, and catalogue stay on your server. How you build that
+backend is your call and fits your own stack; the `agent-core` API this starter
+already uses on the client runs the same on Node. We are always happy to spar on
+the design.
 
 A lighter middle ground keeps the client bundle but moves only the catalogue
 behind a server endpoint (see the note at the top of `src/catalogue/lookup.ts`).

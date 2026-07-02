@@ -23,7 +23,7 @@ export interface ToolRuntime {
  * an EXAMPLE set meant to get a working product selector live quickly. They're
  * the same across every deployment — only the catalogue data and config
  * (compare rows, guided questions, booking) change, so a company normally
- * customises via selector.config.ts without touching this file. You can of
+ * customizes via selector.config.ts without touching this file. You can of
  * course add your own tools here too: each is a Kapa AgentTool with a Zod
  * parameter schema, an `execute`, and an optional inline `render`.
  */

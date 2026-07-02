@@ -3,7 +3,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { IconChevronRight } from "@tabler/icons-react";
 import type { Palette } from "../palette";
 
-function summariseArgs(args: Record<string, unknown> | undefined): string {
+function summarizeArgs(args: Record<string, unknown> | undefined): string {
   const entries = Object.entries(args ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== "");
   if (!entries.length) return "no arguments";
   return entries.map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : String(v)}`).join(", ");
@@ -45,7 +45,7 @@ export const ToolCall: React.FC<{
           {name}
         </Text>
         <Text as="span" noOfLines={1} opacity={0.8}>
-          ({summariseArgs(args)})
+          ({summarizeArgs(args)})
         </Text>
       </Flex>
 

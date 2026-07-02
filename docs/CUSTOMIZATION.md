@@ -11,7 +11,7 @@ imports to switch between `semiconductors`, `water-pumps`, and `espresso-machine
 | --- | --- | --- |
 | **Which domain is live** | `selector.config.ts` | Point the two imports at another `examples/<name>/`. |
 | **The products** | `catalogue/source/` + `npm run generate:catalogue` | Drop in your spreadsheet, regenerate the example's `data.ts`. |
-| **Brand look** (colour, logo, title) | `config.ts → brand` (or `init()`) | One hex + one logo URL drives the bubble, buttons, and panel theme. |
+| **Brand look** (color, logo, title) | `config.ts → brand` (or `init()`) | One hex + one logo URL drives the bubble, buttons, and panel theme. |
 | **What the agent says / how it picks products** | `config.ts → customInstructions` | The system prompt — domain context + when to use which tool. |
 | **Which filters search exposes** | `config.ts → search.filters` | Declare the parameters the agent can filter on — no code. |
 | **Welcome copy & example chips** | `config.ts → branding` | Title, subtitle, placeholder, starter prompts. |
@@ -51,7 +51,9 @@ tool). Do **not** encode mechanical phrase→filter rules here (*"if they say
 user's words onto `search_products` parameters from the **filter descriptions**
 (below), so put that effort there instead. The shipped prompts are good
 templates — keep the structure (categories → key concepts → tool usage → style)
-and rewrite for your products.
+and rewrite for your products. For the general craft of instructions the model
+follows well, see Kapa's guide on
+[writing effective instructions](https://docs.kapa.ai/customizing#writing-effective-instructions).
 
 ### `search.filters` (`SearchFilter[]`) — what `search_products` can filter on
 This is what makes the engine domain-agnostic. Each filter becomes a parameter
@@ -145,7 +147,7 @@ Each `data.ts` carries a `fields` map so the tools know which columns to read:
 
 ```ts
 fields: {
-  familyName: "Product Family",  // family/series name column
+  familyName: "Product Family",  // family/series name column (flat catalogue? use your product-name column)
   partNumber: "Part Number",     // orderable product/part column
   partUrl: "url",                // product page URL column (optional)
   keyword: ["Product Family", "Protocols", "Use Cases", "Description"], // free-text search columns
