@@ -3,7 +3,7 @@
 **An embeddable AI agent you can put on your website to help your customers find the right product by
 describing what they need, in their own words.** This repo will get this agent live quickly, and take your website visitors from wondering if you can solve their need to knowing which exact product of yours fit their use case and why. All built on the [Kapa Agent SDK](https://docs.kapa.ai/dev/agent/).
 
-**Want to start setting it up?** [`SETUP.md`](SETUP.md) is the step-by-step path from cloning the repo to deploying it on your website, whether your site runs on a CMS (WordPress, Sitecore, Adobe Experience Manager) or is one you code yourself. [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) has the per-platform details.
+**Want to start setting it up?** [`SETUP.md`](SETUP.md) is the step-by-step path from cloning the repo to deploying it on your website, whether your site runs on a CMS (WordPress, Sitecore, Adobe Experience Manager) or is one you code yourself. [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) has the per-platform details of what it requires to deploy it.
 
 ## Why it exists
 
