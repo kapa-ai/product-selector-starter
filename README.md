@@ -20,7 +20,7 @@ customer describes their need and how your product data is organized.
 
 ## What it does
 
-The Product Selector Agent closes that gap. It's a conversational assistant that
+The Product Selector Agent closes that gap. It's a conversational agent that
 understands both the visitor's intent and your catalogue, and maps everyday
 language onto the filters that actually matter for your products. It searches
 your real data (it never invents specs), walks the visitor to the product that
@@ -126,7 +126,7 @@ capture — and set your env vars.
 
 Every Product Selector comes with **five tools already wired in** — no setup
 required. Each one exists to answer a question the visitor is already asking, and
-the assistant reaches for the right one as the conversation unfolds, rendering
+the agent reaches for the right one as the conversation unfolds, rendering
 its own UI in the chat. (Need more? Add your own; see [docs/CUSTOM-TOOLS.md](docs/CUSTOM-TOOLS.md).)
 
 - **"Which products match what I need?"** When a visitor describes their
@@ -150,16 +150,16 @@ its own UI in the chat. (Need more? Add your own; see [docs/CUSTOM-TOOLS.md](doc
 
 The screenshots below are from the shipped **Acme** semiconductor example. (The
 grey line under each reply — e.g. `discover_requirements (user_context: …)` — is
-the built-in, collapsible tool-call disclosure showing exactly what the assistant
+the built-in, collapsible tool-call disclosure showing exactly what the agent
 called.)
 
-**Guided discovery** — when a visitor is unsure, the assistant launches clickable
+**Guided discovery** — when a visitor is unsure, the agent launches clickable
 questions and turns the answers into a search:
 
 <img src="docs/img/acme-guided-discovery.png" alt="Guided discovery: clickable questions" width="420" />
 
 **Side-by-side comparison** — `compare_products` renders a visual spec card; the
-assistant adds a one-line takeaway instead of re-typing the table:
+agent adds a one-line takeaway instead of re-typing the table:
 
 <img src="docs/img/acme-compare.png" alt="Side-by-side product comparison card" width="420" />
 
@@ -243,7 +243,7 @@ ProductSelector.init(config)
 
 The widget mounts inside a **Shadow DOM** root, so the host page's CSS can never
 touch it and vice-versa. Catalogue lookups run client-side against the single
-data file: the assistant only picks filter parameters, and never invents specs.
+data file: the agent only picks filter parameters, and never invents specs.
 
 ## Project layout
 
