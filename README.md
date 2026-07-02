@@ -6,6 +6,8 @@ working codebase, not a demo: clone it, point it at your catalogue, and ship a
 chat widget that takes a visitor from "here's my problem" to "here's the product
 that fits." Built on the [Kapa Agent SDK](https://docs.kapa.ai/dev/agent/).
 
+**Setting it up?** [`SETUP.md`](SETUP.md) is the step-by-step path from clone to live.
+
 ## Why it exists
 
 Companies with large technical catalogues lose people at the very first step. A

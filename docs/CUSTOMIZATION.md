@@ -152,8 +152,10 @@ fields: {
 }
 ```
 
-If your spreadsheet uses different headers, set them in the `CONFIG.fields`
-block of `scripts/generate-catalogue.ts` before generating.
+If your spreadsheet uses different headers, the generator auto-detects the name,
+part-number, and URL columns and prints what it picked. To set them yourself, pass
+`--family-col`, `--part-col`, and `--url-col`. Run
+`npm run generate:catalogue -- --help` for all the flags.
 
 > Adapting to a brand-new domain is **config only**: write `data.ts` (or
 > generate it), then declare your `search.filters`, `compare.rows`, and
