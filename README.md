@@ -1,51 +1,52 @@
-# Product Selector Starter
+# Starter repo to launch a Product Selector Agent
 
-**An embeddable AI assistant that helps your customers find the right product by
-describing what they need, in their own words instead of your filters.** It's a
-working codebase, not a demo: clone it, point it at your catalogue, and ship a
-chat widget that takes a visitor from "here's my problem" to "here's the product
-that fits." Built on the [Kapa Agent SDK](https://docs.kapa.ai/dev/agent/).
+**An embeddable AI agent you can put on your website to help your customers find the right product by
+describing what they need, in their own words.** This repo will get this agent live quickly, and take your website visitors from wondering if you can solve their need to knowing which exact product of yours fit their use case and why. All built on the [Kapa Agent SDK](https://docs.kapa.ai/dev/agent/).
+
+**Want to start setting it up?** [`SETUP.md`](SETUP.md) is the step-by-step path from cloning the repo to deploying it on your website, whether your site runs on a CMS (WordPress, Sitecore, Adobe Experience Manager) or is one you code yourself. [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) has the per-platform details.
 
 ## Why it exists
 
-Companies with large technical catalogues lose people at the very first step. A
-visitor shows up with a need in their own words — *"I'm building a
-battery-powered smart-home sensor that needs to speak Matter"* — and the site
-answers with spec sheets and filter tables. They don't know which filters matter
-for *your* products, can't turn their use case into the right query, and leave
+Companies with large technical product catalogues lose people at the very first step. A
+visitor shows up with a need in their own words. For someone visiting a semiconductor website, that could be: *"I'm building a
+battery-powered smart-home sensor that needs to speak Matter"*. But the website offers no immediate answer, instead the visitor has to go through tables, apply the right filters (without knowing the right terminology) or manually review data sheets.
+The problem is that users don't know which filters matter
+for *your* products, can't find a tool to turn their need into "your language", and leave
 thinking you don't make what they need. You, meanwhile, wonder why buyers aren't
 finding the products that would have been a perfect fit.
 
-The catalogue isn't the problem. The gap is the translation between how a
-customer describes their need and how your product data is organised.
+This creates a translation gap between how a
+customer describes their need and how your product data is organized.
 
 ## What it does
 
-The Product Selector closes that gap. It's a conversational assistant that
+The Product Selector Agent closes that gap. It's a conversational assistant that
 understands both the visitor's intent and your catalogue, and maps everyday
 language onto the filters that actually matter for your products. It searches
-your real data (it never invents specs), walks the visitor to the products that
-fit, and offers to book a call when they're ready.
+your real data (it never invents specs), walks the visitor to the product that
+fits, and contacts sales for them when they're ready.
 
-It drops onto any site as a single `<script>` — a chat bubble that opens a
-sidebar assistant. Out of the box it can:
-
+It is fully customizable, and you can make it as advanced as your imagination allows. 
+Out of the box, we have included five tools for inspiration:
 - Search your catalogue with precise filters and return every real match
+- Get all details related to a specific product
 - Put two products side by side in a comparison card
 - Guide unsure visitors through a few clickable questions
 - Book a sales call and route the lead to your inbox, a webhook, or your CRM
 
+All these tools can be modified, deleted, or replaced with others, as you prefer. 
+
 ## You're most of the way there when you clone it
 
-Clone it and everything already runs: the assistant, the chat UI, the five tools, the embed, and the
-lead-capture backend. What's left is configuration — pointing it at your
-catalogue and tailoring the prompt, filters, and branding to your company.
+Clone it and you have the full backbone of an AI Agent: reasoning capabilites powered by Kapa, the chat UI, the five tools, the embed, and the
+lead-capture backend skeleton. What's left is configuration: pointing it at your product
+catalogue, handing off leads to your CRM, and tailoring the prompt, filters, and branding to your company.
 
-To make that concrete, it ships with three example domains — wireless chips,
-water pumps, and espresso machines — all running on the *same* engine. They're
-starting points and inspiration, not the product itself. Pick the one closest to
-your business, see how it's wired, then swap in your own data and copy. Need more
-than the five built-in tools? Add your own in `src/agent/tools.tsx`.
+To make it more understandable, it ships with three example domains — wireless chips,
+water pumps, and espresso machines — all running on the *same* Product Selector Agent framework. They're
+starting points and inspiration, so you can see how it works in different situations and get a feel for the variations in data types and custom instructions.
+Pick the one closest to your business, see how it's wired, then swap in your own data and copy. If you ever need something more than
+the five built-in tools, you can always edit / remove them and add others in `src/agent/tools.tsx`.
 
 ## What's in this README
 
@@ -68,6 +69,7 @@ npm install
 cp .env.example .env        # add your Kapa + Resend keys
 npm run dev                 # open the local playground (index.html)
 ```
+Follow the steps in [`SETUP.md`](SETUP.md) as the step-by-step path from cloning the repo to deploying it on your website.
 
 The playground renders the widget over a deliberately ugly host page, to prove
 the styling stays fully isolated (see "How it works").
@@ -79,6 +81,12 @@ a real conversation works locally with no separate backend. You'll need a valid
 (read by the playground's `init()`). Without them the bubble still renders, but a
 sent message stalls because the token can't be minted. The same handlers deploy
 to production separately, and the secret key never enters the browser bundle.
+
+To get the IDs and create the API key, go to https://app.kapa.ai/. 
+- Go to API Keys to create a new one and note down the details. 
+- Copy Project ID from Settings>Projects
+- Copy Integration ID from Integrations page in main navigation menu
+
 
 ## Make it yours
 
@@ -104,7 +112,7 @@ All catalogue lookups (`search` / `specs` / `compare`) go through one place —
 
 ### Branding, prompt & filters
 
-Edit your example's `config.ts`: brand colour and logo, the welcome copy, the
+Edit your example's `config.ts`: brand color and logo, the welcome copy, the
 system prompt (`customInstructions`), the search **filters**, guided-path
 questions, the compare spec-rows, and booking. This is the main file you'll
 touch; see [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for every field.
@@ -119,7 +127,7 @@ capture — and set your env vars.
 Every Product Selector comes with **five tools already wired in** — no setup
 required. Each one exists to answer a question the visitor is already asking, and
 the assistant reaches for the right one as the conversation unfolds, rendering
-its own UI in the chat. (Need more? Add your own in `src/agent/tools.tsx`.)
+its own UI in the chat. (Need more? Add your own; see [docs/CUSTOM-TOOLS.md](docs/CUSTOM-TOOLS.md).)
 
 - **"Which products match what I need?"** When a visitor describes their
   requirements, `search_products` queries your catalogue with exact filters
@@ -166,10 +174,16 @@ routed to your inbox, a webhook, or your CRM:
 npm run build               # → dist/product-selector.js (single self-contained file)
 ```
 
-`dist/product-selector.js` is one self-contained file. Add it to your website
-like any other script: serve it alongside your existing static assets and include
-the two lines below. If you already run a website, you already have everywhere
-you need to put this — there's no special CDN or hosting to set up.
+How you add it depends on your site, and both paths are covered in
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md):
+
+- **CMS or no-code site** (WordPress, Sitecore, Adobe Experience Manager, Webflow):
+  host the built file and paste the two-line `<script>` snippet below. The
+  deployment guide has per-platform notes.
+- **A coded site you build yourself** (React): skip the standalone file and import
+  the widget into your own app.
+
+The script-tag version:
 
 ```html
 <script src="/product-selector.js" defer></script>
@@ -186,9 +200,12 @@ you need to put this — there's no special CDN or hosting to set up.
 </script>
 ```
 
-The only backend you need is the small token endpoint in [`/server`](server/README.md),
-which keeps your Kapa API key off the browser. See
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for all `init()` options.
+You host two things: the built bundle file, served from your site like any other
+static asset, and the small token endpoint in [`/server`](server/README.md) that
+keeps your Kapa key off the browser. If your prompt or catalogue is sensitive, read
+[What's exposed & choosing a topology](docs/DEPLOYMENT.md#whats-exposed--choosing-a-topology)
+first, since it may change how you deploy. See
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for every `init()` option.
 
 ## Try the other examples
 
@@ -246,7 +263,7 @@ src/
     lookup.ts          precise, config-driven search / specs / compare
   agent/
     tools.tsx          the 5 example tools (extend with your own here)
-    palette.ts         derives colours from the SDK's resolved theme
+    palette.ts         derives colors from the SDK's resolved theme
     components/        CompareCard · QuestionForm · BookingForm
 scripts/
   generate-catalogue.ts  spreadsheet → an example's data.ts
@@ -254,7 +271,7 @@ server/
   agent-session.ts     Kapa token endpoint (required)
   book-lead.ts         booking delivery: email / webhook / HubSpot / Salesforce
 docs/
-  CUSTOMIZATION.md · DEPLOYMENT.md
+  CUSTOMIZATION.md · CUSTOM-TOOLS.md · DEPLOYMENT.md
 ```
 
 Built with the [Kapa Agent SDK](https://docs.kapa.ai/dev/agent/) · Vite · Chakra UI.

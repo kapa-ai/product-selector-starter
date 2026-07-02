@@ -1,8 +1,8 @@
 import type { ResolvedTheme } from "@kapaai/agent-react";
 
-// A small set of semantic colours derived from the SDK's resolved theme, so the
+// A small set of semantic colors derived from the SDK's resolved theme, so the
 // custom tool-render components (compare card, guided questions, booking form)
-// match the agent panel exactly and follow the configured accent / colour
+// match the agent panel exactly and follow the configured accent / color
 // scheme instead of hardcoded values. We don't reinvent the palette — we read
 // it from the SDK.
 export interface Palette {

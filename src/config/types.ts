@@ -132,7 +132,7 @@ export interface SelectorConfig {
     rows: CompareRow[];
   };
 
-  /** Book-a-call behaviour. */
+  /** Book-a-call behavior. */
   booking: {
     enabled: boolean;
     /** Tool description the model sees. */

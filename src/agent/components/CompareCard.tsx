@@ -5,7 +5,7 @@ import type { Palette } from "../palette";
 
 // Visual side-by-side comparison of (up to) 2 products. Rendered automatically
 // when the agent calls compare_products — the model is told NOT to also repeat
-// the data as a text table. Colours come from the SDK's resolved theme palette.
+// the data as a text table. Colors come from the SDK's resolved theme palette.
 export const CompareCard: React.FC<{
   result: unknown;
   rows: CompareRow[];

@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "generate:catalogue": "tsx scripts/generate-catalogue.ts",
+    "check:config": "tsx scripts/check-config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

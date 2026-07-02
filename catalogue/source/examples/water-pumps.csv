@@ -1,0 +1,7 @@
+category,Product Line,Model,Type,Flow Rate (L/min),Max Head (m),Power (W),Inlet/Outlet (in),Material,Voltage (V),Self Priming,Price (USD),Use Cases,Description,url
+domestic,HomeFlow,FM-HF-200,Booster,40,35,200,1,Stainless Steel,230,Yes,180,"Home water boosting, Showers, Garden hoses",Compact self-priming booster pump for household water pressure.,https://example.com/flowmax/fm-hf-200
+domestic,HomeFlow,FM-HF-400,Booster,70,45,400,1.25,Stainless Steel,230,Yes,260,"Multi-bathroom homes, Pressure boosting",Higher-capacity booster for larger homes with multiple outlets.,https://example.com/flowmax/fm-hf-400
+agricultural,AgriJet,FM-AJ-1500,Centrifugal,300,55,1500,2,Cast Iron,400,No,640,"Irrigation, Field watering, Water transfer",Three-phase centrifugal pump for high-flow agricultural irrigation.,https://example.com/flowmax/fm-aj-1500
+agricultural,AgriJet,FM-AJ-2200,Centrifugal,450,70,2200,2.5,Cast Iron,400,No,880,"Large-scale irrigation, Drainage",High-head centrifugal pump for demanding irrigation and transfer duties.,https://example.com/flowmax/fm-aj-2200
+industrial,DeepDraw,FM-DD-1100,Submersible,120,90,1100,1.5,Stainless Steel,230,Yes,520,"Borehole, Well extraction, Deep water",Narrow-diameter submersible pump for boreholes and deep wells.,https://example.com/flowmax/fm-dd-1100
+industrial,DrainPro,FM-DP-750,Submersible,250,12,750,2,Thermoplastic,230,No,210,"Drainage, Flood water, Sumps","High-flow, low-head submersible drainage pump for sumps and flooding.",https://example.com/flowmax/fm-dp-750
