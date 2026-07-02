@@ -30,9 +30,6 @@ npm run generate:catalogue -- \
   --out src/examples/semiconductors/data.ts
 ```
 
-These samples are regenerated from `src/examples/*/data.ts` by
-`npm run generate:example-sources`, so they stay in sync with what we document.
-
 ## What the generator handles
 
 It is built for real exports, not just tidy ones. You usually do not need to
