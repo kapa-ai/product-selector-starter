@@ -1,4 +1,4 @@
-# Product Selector Agent — starter repo
+# Product Selector Agent showcase
 
 **An embeddable AI agent for your website that helps customers find the right
 product by describing what they need, in their own words.** It searches your real
