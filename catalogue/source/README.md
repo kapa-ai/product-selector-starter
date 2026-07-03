@@ -20,7 +20,7 @@ catalogues. Open them to see the shape the generator expects:
 | File | Shows |
 | --- | --- |
 | `examples/semiconductors.xlsx` | The two-sheet Families + Parts workbook layout |
-| `examples/semiconductors.csv`, `water-pumps.csv`, `espresso-machines.csv` | The simplest single-sheet (parts only) layout |
+| `examples/semiconductors.csv` | The simplest single-sheet (parts only) layout |
 
 Try the full round-trip on one:
 
@@ -67,7 +67,7 @@ Everything is a command-line flag, so you rarely need to edit
 ```bash
 npm run generate:catalogue -- \
   --source catalogue/source/my-catalogue.xlsx \
-  --out src/examples/water-pumps/data.ts \
+  --out src/examples/my-products/data.ts \
   --parts-sheet "Product List" --category "Application" \
   --part-col "Model No." --family-col "Series" --url-col "Link"
 ```

@@ -5,8 +5,8 @@
 //
 // The filters are DATA-DRIVEN: `search_products` reads the filter list from the
 // active example's config (config.search.filters) and applies each one
-// generically here. The same code works for chips, pumps, or espresso machines
-// — only the declared filters differ.
+// generically here. The same code works for any product domain — only the
+// declared filters differ.
 //
 // ── Performance & data source ────────────────────────────────────────────────
 // The catalogue is bundled into the widget and lives in memory for the life of

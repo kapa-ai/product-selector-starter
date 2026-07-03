@@ -55,8 +55,8 @@ export interface CompareRow {
 /**
  * A domain-specific search filter. Each becomes a parameter on the
  * `search_products` tool and is applied generically over the catalogue, so the
- * SAME engine works for chips, pumps, espresso machines, anything — you just
- * declare the filters that make sense for your products.
+ * SAME engine works for any product domain — chips, instruments, machinery,
+ * anything — you just declare the filters that make sense for your products.
  *
  * `param`  = the tool parameter name the agent sets.
  * `column` = the verbatim catalogue column it reads.
