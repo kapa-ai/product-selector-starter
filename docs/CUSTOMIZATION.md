@@ -2,9 +2,9 @@
 
 Each product domain is an **example** under `src/examples/<name>/`, made of two
 files: `data.ts` (the catalogue) and `config.ts` (everything the agent does).
-The active example is chosen in **`src/selector.config.ts`** — change those two
-imports to switch between `semiconductors`, `water-pumps`, and `espresso-machines`
-(or your own). Almost everything you'll want to change lives in your example's
+The active example is chosen in **`src/selector.config.ts`** — the shipped one is
+`semiconductors`; point those two imports at your own example to swap domains.
+Almost everything you'll want to change lives in your example's
 `config.ts` — no engine code required. The quick wins:
 
 | Want to change... | Edit | How |
@@ -73,13 +73,13 @@ reads; `description` is what the model sees. (`category`, `keyword`, and
 `result_type` are always available and don't need declaring.)
 
 ```ts
-// espresso example
+// semiconductor example
 filters: [
   { param: "type", column: "Type", kind: "enum",
-    values: ["Manual", "Semi-automatic", "Super-automatic"],
-    description: "How hands-on: Manual (lever), Semi-automatic (you grind/tamp), Super-automatic (one-touch)." },
-  { param: "built_in_grinder", column: "Built-in Grinder", kind: "boolean", description: "Require a built-in grinder." },
-  { param: "price_max_usd", column: "Price (USD)", kind: "max", description: "Maximum price in USD." },
+    values: ["SoC", "Module"],
+    description: "SoC (bare chip, needs RF design) or Module (certified, integrated antenna)." },
+  { param: "has_audio", column: "Has Audio", kind: "boolean", description: "Require integrated audio (headsets, earbuds, speakers)." },
+  { param: "flash_min_kb", column: "Flash (KB)", kind: "min", description: "Minimum flash memory in KB." },
 ]
 ```
 

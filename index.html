@@ -3,42 +3,223 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Product Selector — Embed Playground</title>
+    <title>Acme Semiconductor — Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       /* ──────────────────────────────────────────────────────────────
-         DELIBERATELY HOSTILE HOST-PAGE CSS.
-         If Shadow DOM isolation works, NONE of this should affect the
-         widget (no purple buttons, no Comic Sans, no 4px borders inside).
+         A realistic customer host page: Acme, a fictional wireless-chip
+         maker. The product-selector widget mounts over this as a bubble
+         in the bottom-right. Because the widget lives in a Shadow DOM,
+         none of the styles here reach inside it (and vice-versa).
          ────────────────────────────────────────────────────────────── */
-      * { box-sizing: border-box; }
+      :root {
+        --bg: #0a0d12;
+        --panel: #11151c;
+        --amber: #f5a623;
+        --line: rgba(255, 255, 255, 0.09);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: "Comic Sans MS", cursive;
-        margin: 0;
-        background: #f5f5f7;
-        color: #222;
+        font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: #fff;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
-      button {
-        background: rebeccapurple !important;
-        color: yellow !important;
-        border: 4px dashed lime !important;
-        font-size: 28px !important;
-        padding: 20px !important;
+      .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+      a { color: inherit; text-decoration: none; }
+
+      /* Nav */
+      .nav {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 26px clamp(20px, 5vw, 56px);
       }
-      div { line-height: 3 !important; }
-      .host-content { max-width: 720px; margin: 60px auto; padding: 0 24px; }
-      h1 { font-size: 40px; }
+      .brand { display: flex; align-items: center; gap: 52px; }
+      .logo { display: flex; align-items: center; gap: 12px; }
+      .logomark {
+        width: 34px; height: 34px; border-radius: 9px; background: var(--amber);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .logomark span { width: 16px; height: 16px; border: 3px solid var(--bg); border-radius: 4px; }
+      .wordmark { font-size: 26px; font-weight: 700; letter-spacing: 0.02em; }
+      .navlinks { display: flex; align-items: center; gap: 44px; font-size: 17px; font-weight: 500; color: rgba(255, 255, 255, 0.92); }
+      .search {
+        display: flex; align-items: center; gap: 12px;
+        background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px; padding: 11px 22px; font-size: 15px;
+        color: rgba(255, 255, 255, 0.55); white-space: nowrap;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative; min-height: 720px; overflow: hidden;
+        background:
+          radial-gradient(120% 90% at 92% -10%, rgba(245, 166, 35, 0.22) 0%, rgba(245, 166, 35, 0) 55%),
+          radial-gradient(90% 70% at 8% 20%, rgba(43, 82, 145, 0.35) 0%, rgba(43, 82, 145, 0) 60%),
+          var(--bg);
+      }
+      /* faint silicon grid */
+      .hero::before {
+        content: ""; position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(75% 75% at 70% 30%, #000 0%, transparent 80%);
+                mask-image: radial-gradient(75% 75% at 70% 30%, #000 0%, transparent 80%);
+      }
+      /* decorative die on the right */
+      .die {
+        position: absolute; right: clamp(-120px, -4vw, 40px); top: 190px;
+        width: 520px; height: 520px; opacity: 0.5; pointer-events: none;
+      }
+      .herocontent {
+        position: relative; z-index: 4;
+        max-width: 840px; padding: 230px clamp(20px, 5vw, 56px) 0;
+      }
+      .eyebrow { font-size: 15px; letter-spacing: 0.22em; color: var(--amber); font-weight: 600; margin-bottom: 26px; }
+      .headline { font-size: clamp(44px, 7vw, 82px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
+      .amber { color: var(--amber); }
+      .sub { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.5; color: rgba(255, 255, 255, 0.72); margin-top: 30px; max-width: 640px; }
+      .ctarow { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 44px; }
+      .cta {
+        background: var(--amber); color: var(--bg); border-radius: 999px;
+        padding: 17px 38px; font-size: 17px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer;
+      }
+      .cta2 {
+        border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 999px;
+        padding: 17px 34px; font-size: 17px; font-weight: 500; color: #fff;
+        background: transparent; cursor: pointer;
+      }
+      .coord { position: absolute; font-size: 13px; color: rgba(245, 166, 35, 0.6); z-index: 4; }
+
+      /* Products */
+      .prodsec { padding: 64px clamp(20px, 5vw, 56px) 96px; }
+      .prodhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
+      .prodtitle { font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: -0.02em; }
+      .prodlink { font-size: 16px; color: var(--amber); font-weight: 500; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+      .cardimg { height: 200px; display: flex; align-items: center; justify-content: center; }
+      .cardbody { padding: 26px 28px 30px; }
+      .tag { font-size: 12px; letter-spacing: 0.16em; color: var(--amber); font-weight: 600; margin-bottom: 14px; }
+      .cardtitle { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+      .cardpart { font-size: 14px; color: rgba(255, 255, 255, 0.5); margin-top: 6px; }
+      .carddesc { font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, 0.66); margin-top: 16px; }
+      .cardcta { font-size: 15px; color: #fff; font-weight: 500; margin-top: 22px; display: flex; align-items: center; gap: 8px; }
+
+      @media (max-width: 720px) {
+        .navlinks, .search { display: none; }
+        .herocontent { padding-top: 150px; }
+        .die, .coord { display: none; }
+      }
     </style>
   </head>
   <body>
-    <div class="host-content">
-      <h1>Acme Semiconductor — Products</h1>
-      <p>
-        This page simulates a customer's website with aggressive global CSS.
-        The product-selector widget should appear as a bubble in the
-        bottom-right and remain visually untouched by the styles above.
-      </p>
-      <button>A host-page button (purple, ugly — on purpose)</button>
-    </div>
+    <nav class="nav">
+      <div class="brand">
+        <a class="logo" href="#">
+          <span class="logomark"><span></span></span>
+          <span class="wordmark">ACME</span>
+        </a>
+        <div class="navlinks">
+          <a href="#">Products</a><a href="#">Markets</a><a href="#">Developers</a>
+          <a href="#">Support</a><a href="#">Company</a>
+        </div>
+      </div>
+      <div class="search"><span>Search parts…</span><span class="mono" style="opacity:.7">⚲</span></div>
+    </nav>
+
+    <header class="hero">
+      <svg class="die" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="52" y="52" width="96" height="96" rx="10" stroke="#f5a623" stroke-width="2" />
+        <rect x="74" y="74" width="52" height="52" rx="6" fill="#f5a623" fill-opacity="0.14" stroke="#f5a623" stroke-width="2" />
+        <g stroke="#f5a623" stroke-width="2" stroke-opacity="0.7">
+          <path d="M70 52V34M100 52V30M130 52V34M70 148v18M100 148v22M130 148v18" />
+          <path d="M52 70H34M52 100H30M52 130H34M148 70h18M148 100h22M148 130h18" />
+        </g>
+      </svg>
+      <span class="coord mono" style="top:150px;right:12%">x: 2280&nbsp;&nbsp;y: 0554</span>
+      <span class="coord mono" style="bottom:120px;right:20%">throughput 4.1 Gbps</span>
+      <div class="herocontent">
+        <div class="eyebrow mono">WIRELESS SoCs &amp; MODULES</div>
+        <h1 class="headline">The silicon layer<br />behind <span class="amber">connected</span> devices</h1>
+        <p class="sub">
+          Bluetooth, multi-protocol, and Wi-Fi devices engineered for the products
+          people actually ship — from earbuds to smart-home gateways.
+        </p>
+        <div class="ctarow">
+          <button class="cta">Explore products <span>→</span></button>
+          <button class="cta2">Find your part</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="prodsec">
+      <div class="prodhead">
+        <h2 class="prodtitle">Built for every wireless design</h2>
+        <a class="prodlink" href="#">View full catalog →</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="cardimg" style="background:linear-gradient(135deg,#1b2330,#0d1017)">
+            <svg width="120" height="120" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="56" y="56" width="88" height="88" rx="10" fill="#0a0d12" stroke="#f5a623" stroke-width="2.5" />
+              <rect x="80" y="80" width="40" height="40" rx="5" fill="#f5a623" fill-opacity="0.2" stroke="#f5a623" stroke-width="2" />
+              <g stroke="#f5a623" stroke-width="2.5"><path d="M76 56V40M100 56V38M124 56V40M76 144v16M100 144v18M124 144v16M56 76H40M56 100H38M56 124H40M144 76h16M144 100h18M144 124h16" /></g>
+            </svg>
+          </div>
+          <div class="cardbody">
+            <div class="tag mono">MULTI-PROTOCOL</div>
+            <div class="cardtitle">Acme M3 Series</div>
+            <div class="cardpart mono">ACM-M310 · SoC</div>
+            <div class="carddesc">BLE, Zigbee, Thread &amp; Matter on one Cortex-M33 SoC. Full RF flexibility for the smallest BOM.</div>
+            <div class="cardcta">View specs <span class="amber">→</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cardimg" style="background:linear-gradient(135deg,#20283a,#0d1017)">
+            <svg width="140" height="110" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="30" y="40" width="180" height="100" rx="10" fill="#0a0d12" stroke="#f5a623" stroke-width="2.5" />
+              <rect x="46" y="56" width="70" height="68" rx="6" fill="#f5a623" fill-opacity="0.18" stroke="#f5a623" stroke-width="2" />
+              <path d="M150 62h44M150 82h44M150 102h30" stroke="#f5a623" stroke-width="2.5" stroke-opacity="0.8" />
+              <path d="M186 30c10 8 10 22 0 30" stroke="#f5a623" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div class="cardbody">
+            <div class="tag mono">PRE-CERTIFIED MODULE</div>
+            <div class="cardtitle">Acme M3M Series</div>
+            <div class="cardpart mono">ACM-M3M-01 · Module</div>
+            <div class="carddesc">The M3 radio in a certified module with integrated antenna — fastest path from prototype to production.</div>
+            <div class="cardcta">View specs <span class="amber">→</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cardimg" style="background:linear-gradient(135deg,#241f33,#0d1017)">
+            <svg width="130" height="120" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="100" cy="100" r="30" fill="#f5a623" fill-opacity="0.18" stroke="#f5a623" stroke-width="2.5" />
+              <g stroke="#f5a623" stroke-width="2.5" stroke-opacity="0.85">
+                <path d="M100 100c18-18 18-42 0-60M100 100c-18-18-18-42 0-60M100 100c18 18 18 42 0 60M100 100c-18 18-18 42 0 60" fill="none" />
+              </g>
+            </svg>
+          </div>
+          <div class="cardbody">
+            <div class="tag mono">AUDIO &amp; WI-FI</div>
+            <div class="cardtitle">Acme W2 &amp; F5M</div>
+            <div class="cardpart mono">Bluetooth audio · Wi-Fi 6 + BLE</div>
+            <div class="carddesc">Classic + LE audio for headsets and speakers, plus a Wi-Fi 6 module for gateways and appliances.</div>
+            <div class="cardcta">View specs <span class="amber">→</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <!-- In production this is one line: <script src="product-selector.js"> -->
     <script type="module">

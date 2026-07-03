@@ -1,11 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ACTIVE EXAMPLE — switch the whole product domain by changing the import below.
+// ACTIVE EXAMPLE — the whole product domain is defined by the two imports below.
 //
-// Three ready-made examples ship in src/examples/, all driven by the same
-// engine to show how generic it is:
-//   • semiconductors     — wireless chips & modules (families + parts)
-//   • water-pumps        — pumps by flow / head / power / price
-//   • espresso-machines  — machines by type / features / price
+// The shipped example lives in src/examples/semiconductors/ — a fictional "Acme"
+// wireless-chip catalogue (families + parts) that drives the demo.
 //
 // To use your OWN catalogue: either edit the active example's data.ts +
 // config.ts, or generate data into a new example folder

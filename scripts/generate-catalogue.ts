@@ -10,8 +10,8 @@
 // edit the CONFIG block:
 //
 //   npm run generate:catalogue -- \
-//     --source catalogue/source/pumps.xlsx \
-//     --out src/examples/water-pumps/data.ts \
+//     --source catalogue/source/my-catalogue.xlsx \
+//     --out src/examples/my-products/data.ts \
 //     --parts-sheet "Product List" --category "Application" \
 //     --part-col "Model No." --family-col "Series" --url-col "Link" \
 //     --max-filters 10 --no-config
