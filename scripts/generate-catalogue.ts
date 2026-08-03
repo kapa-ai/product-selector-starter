@@ -485,13 +485,57 @@ const FIELD_HINTS: Record<"partNumber" | "familyName" | "partUrl", RegExp> = {
   partUrl: /\b(url|link|page|datasheet|href)\b/i,
 };
 
-function resolveField(kind: "partNumber" | "familyName" | "partUrl", configured: string | undefined, columns: string[]): string | undefined {
+const FIELD_FLAG: Record<"partNumber" | "familyName" | "partUrl", string> = {
+  partNumber: "part-col",
+  familyName: "family-col",
+  partUrl: "url-col",
+};
+
+/**
+ * How much of the header the hint accounts for, so a column that IS the thing
+ * beats one that merely contains the word: "URL" (1.0) wins over "J-Link" (0.8).
+ */
+function hintSpecificity(col: string, hint: RegExp): number {
+  const m = col.match(hint);
+  const bare = col.replace(/[^a-z0-9]/gi, "");
+  return m && bare.length ? m[0].replace(/[^a-z0-9]/gi, "").length / bare.length : 0;
+}
+
+/** Share of a column's non-empty cells that actually look like an http(s) link. */
+function urlShare(rows: Row[], col: string): number {
+  const vals = rows.map((r) => r[col]).filter((v): v is string => v != null && v !== "");
+  if (!vals.length) return 0;
+  return vals.filter((v) => /^https?:\/\//i.test(v)).length / vals.length;
+}
+
+function resolveField(
+  kind: "partNumber" | "familyName" | "partUrl",
+  configured: string | undefined,
+  columns: string[],
+  rows: Row[],
+): string | undefined {
   if (configured && columns.includes(configured)) return configured;
-  const guess = columns.find((c) => FIELD_HINTS[kind].test(c));
+  // Headers differ from CONFIG only in case/punctuation more often than not
+  // ("URL" vs the configured "url") — treat that as a hit, not a miss.
+  const ci = configured ? columns.find((c) => norm(c) === norm(configured)) : undefined;
+  if (ci) return ci;
+
+  const candidates = columns
+    .filter((c) => FIELD_HINTS[kind].test(c))
+    .sort((a, b) => hintSpecificity(b, FIELD_HINTS[kind]) - hintSpecificity(a, FIELD_HINTS[kind]));
+  // A URL column must contain URLs. Without this a "J-Link" / "Datasheet page"
+  // support column matches the header hint and every product link renders "Y".
+  const guess = kind === "partUrl" ? candidates.find((c) => urlShare(rows, c) >= 0.5) : candidates[0];
+  if (kind === "partUrl" && !guess && candidates.length) {
+    console.warn(
+      `⚠ partUrl: "${candidates[0]}" matches on name but holds no links — ignoring it. Pass --url-col if a product-URL column exists.`,
+    );
+    return undefined;
+  }
   if (configured && guess) {
-    console.warn(`⚠ ${kind}: column "${configured}" not found — using "${guess}" instead. Override with --${kind === "partNumber" ? "part-col" : kind === "familyName" ? "family-col" : "url-col"}.`);
+    console.warn(`⚠ ${kind}: column "${configured}" not found — using "${guess}" instead. Override with --${FIELD_FLAG[kind]}.`);
   } else if (configured && !guess) {
-    console.warn(`⚠ ${kind}: column "${configured}" not found and no obvious match. Set it with --${kind === "partNumber" ? "part-col" : kind === "familyName" ? "family-col" : "url-col"} (columns: ${columns.slice(0, 12).join(", ")}).`);
+    console.warn(`⚠ ${kind}: no "${configured}" column and nothing that looks like one — this file may not have one. Set it with --${FIELD_FLAG[kind]} if it does (columns: ${columns.slice(0, 12).join(", ")}).`);
     return undefined;
   } else if (!configured && guess) {
     console.warn(`⚠ ${kind}: auto-detected column "${guess}".`);
@@ -617,13 +661,13 @@ function main(): void {
   // Resolve name/part/url columns against what's actually in the file. Always
   // land on a REAL column so lookup-by-part and compare work: fall back across
   // part↔family, then to the first column (usually the product name).
-  const famR = resolveField("familyName", CONFIG.fields.familyName, columns);
-  const pnR = resolveField("partNumber", CONFIG.fields.partNumber, columns);
+  const famR = resolveField("familyName", CONFIG.fields.familyName, columns, sample);
+  const pnR = resolveField("partNumber", CONFIG.fields.partNumber, columns, sample);
   const fallbackId = columns.find((c) => c !== "category") ?? columns[0];
   const fields = {
     familyName: famR ?? pnR ?? fallbackId,
     partNumber: pnR ?? famR ?? fallbackId,
-    partUrl: resolveField("partUrl", CONFIG.fields.partUrl, columns),
+    partUrl: resolveField("partUrl", CONFIG.fields.partUrl, columns, sample),
     // Keyword search targets: configured columns that exist + the free-text
     // columns we profiled + the family-name column. Filtered/deduped below.
     keyword: [] as string[],
@@ -687,6 +731,12 @@ function main(): void {
     `Wrote ${CONFIG.outFile.replace(ROOT + "/", "")} — ${families.length} families, ${parts.length} parts, ` +
       (useCategory ? `categories: ${Object.keys(labels).join(", ")}` : "no category facet (filter-only)"),
   );
+  // State the mapping we actually landed on — the warnings above say what was
+  // missing, not what the catalogue ended up using.
+  console.log(
+    `Fields → partNumber: "${fields.partNumber}", familyName: "${fields.familyName}"${famR ? "" : " (no family column — each row is its own product)"}, ` +
+      `partUrl: ${fields.partUrl ? `"${fields.partUrl}"` : "none (cards won't link out)"}`,
+  );
 
   // Human-in-the-loop: surface category candidates rather than auto-picking one.
   if (!useCategory && categoryHints.length) {
@@ -699,6 +749,18 @@ function main(): void {
     const configPath = join(dirname(CONFIG.outFile), "config.ts");
     if (existsSync(configPath)) {
       console.log(`\nconfig.ts exists — left untouched. Inferred filters: ${filters.map((f) => f.param).join(", ") || "(none)"}`);
+      // A config written for a different workbook is the quiet failure mode: a
+      // filter on a column this data doesn't have never constrains anything, and
+      // a compare row on one renders blank. Neither errors at runtime.
+      const referenced = [...readFileSync(configPath, "utf8").matchAll(/\b(?:column|key):\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+      const stale = [...new Set(referenced)].filter((c) => !columns.includes(c));
+      if (stale.length) {
+        console.warn(
+          `⚠ config.ts references ${stale.length} column(s) that are NOT in this data — those filters match nothing and\n` +
+            `  those compare rows render blank. Update them (or delete config.ts and re-run to scaffold a fresh one):\n` +
+            stale.map((c) => `    • "${c}"`).join("\n"),
+        );
+      }
     } else {
       writeStarterConfig(configPath, labels, filters, compareRows, categoryHints);
       console.log(`\nWrote starter config.ts — ${filters.length} filters (${filters.map((f) => f.param).join(", ")}), ${compareRows.length} compare rows. Review the TODOs.`);
